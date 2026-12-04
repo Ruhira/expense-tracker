@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Personal Expense Tracker</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Application Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Expense Tracker</h1>
+            <p>Manage your money wisely.</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Financial Summary -->
+        <section class="summary">
+
+            <div class="card balance-card">
+                <h2>Current Balance</h2>
+                <p id="balance">0 RWF</p>
+            </div>
+
+            <div class="card income-card">
+                <h2>Total Income</h2>
+                <p id="income">0 RWF</p>
+            </div>
+
+            <div class="card expense-card">
+                <h2>Total Expenses</h2>
+                <p id="expenses">0 RWF</p>
+            </div>
+
+        </section>
+
+        <!-- Add or Edit Transaction -->
+        <section class="form-section">
+
+            <h2 id="form-title">Add New Transaction</h2>
+
+            <form id="transaction-form">
+
+                <div class="form-group">
+                    <label for="description">Description</label>
+
+                    <input
+                        type="text"
+                        id="description"
+                        placeholder="e.g. Salary, Food, Transport"
+                        maxlength="80"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="amount">Amount (RWF)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="1"
+                        step="1"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="date">Transaction Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="type">Transaction Type</label>
+
+                    <select id="type" required>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <button type="submit" id="submit-button">
+                    Add Transaction
+                </button>
+
+                <button
+                    type="button"
+                    id="cancel-edit"
+                    class="cancel-button"
+                    hidden
+                >
+                    Cancel Edit
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Transaction History -->
+        <section class="history-section">
+
+            <h2>Transaction History</h2>
+
+            <!-- Search -->
+            <div class="search-group">
+                <label for="search">Search Transactions</label>
+
+                <input
+                    type="search"
+                    id="search"
+                    placeholder="Search by description..."
+                >
+            </div>
+
+            <ul id="transaction-list">
+                <li class="empty-message">
+                    No transactions yet. Add your first transaction!
+                </li>
+            </ul>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
