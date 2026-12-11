@@ -1,143 +1,864 @@
-
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Personal Expense Tracker</title>
+    <meta
+        name="description"
+        content="Expense Tracker helps you manage your income, expenses and personal finances wisely."
+    >
+
+    <meta name="theme-color" content="#f4f7fb">
+
+    <title>Expense Tracker | Manage Your Money</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Application Header -->
-    <header class="header">
-        <div class="container">
+<header class="header">
+    <div class="container header-content">
+
+        <div>
             <h1>Expense Tracker</h1>
             <p>Manage your money wisely.</p>
         </div>
-    </header>
 
-    <main class="container">
+        <span class="brand-tag">SMART FINANCE</span>
 
-        <!-- Financial Summary -->
-        <section class="summary">
+    </div>
+</header>
 
-            <div class="card balance-card">
-                <h2>Current Balance</h2>
-                <p id="balance">0 RWF</p>
+
+<main class="container">
+
+    <!-- =====================================
+         1. AUTHENTICATION
+    ====================================== -->
+
+    <section id="auth-section" class="panel auth-panel">
+
+        <div class="auth-heading">
+
+            <span class="eyebrow">WELCOME</span>
+
+            <h2 id="auth-title">Welcome back</h2>
+
+            <p id="auth-subtitle">
+                Sign in to manage your finances.
+            </p>
+
+        </div>
+
+
+        <!-- LOGIN FORM -->
+
+        <form id="login-form">
+
+            <div class="form-group">
+
+                <label for="login-email">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="login-email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                >
+
             </div>
 
-            <div class="card income-card">
-                <h2>Total Income</h2>
-                <p id="income">0 RWF</p>
+
+            <div class="form-group">
+
+                <label for="login-password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="login-password"
+                    required
+                    minlength="6"
+                    autocomplete="current-password"
+                    placeholder="Your password"
+                >
+
             </div>
 
-            <div class="card expense-card">
-                <h2>Total Expenses</h2>
-                <p id="expenses">0 RWF</p>
+
+            <button
+                type="submit"
+                class="primary-button full-button"
+            >
+                Sign In
+            </button>
+
+        </form>
+
+
+        <!-- SIGNUP FORM -->
+
+        <form id="signup-form" hidden>
+
+            <div class="form-group">
+
+                <label for="signup-name">
+                    Full name
+                </label>
+
+                <input
+                    type="text"
+                    id="signup-name"
+                    required
+                    maxlength="100"
+                    autocomplete="name"
+                    placeholder="Your full name"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signup-email">
+                    Email address
+                </label>
+
+                <input
+                    type="email"
+                    id="signup-email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="signup-password">
+                    Password
+                </label>
+
+                <input
+                    type="password"
+                    id="signup-password"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                    placeholder="At least 6 characters"
+                >
+
+            </div>
+
+
+            <button
+                type="submit"
+                class="primary-button full-button"
+            >
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="auth-switch" id="auth-switch">
+
+            Don't have an account?
+
+            <button
+                type="button"
+                id="show-signup"
+                class="text-button"
+            >
+                Create one
+            </button>
+
+        </p>
+
+
+        <p
+            id="auth-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+    </section>
+
+
+    <!-- =====================================
+         2. ACCOUNT STATUS
+    ====================================== -->
+
+    <section
+        id="status-section"
+        class="panel status-panel"
+        hidden
+    >
+
+        <div class="status-icon">ℹ</div>
+
+        <h2 id="status-title">
+            Account status
+        </h2>
+
+        <p id="status-message"></p>
+
+        <button
+            id="status-logout"
+            class="secondary-button"
+            type="button"
+        >
+            Sign Out
+        </button>
+
+    </section>
+
+
+    <!-- =====================================
+         3. MAIN DASHBOARD
+    ====================================== -->
+
+    <section id="dashboard-section" hidden>
+
+
+        <!-- WELCOME SECTION -->
+
+        <div class="welcome-row">
+
+            <div>
+
+                <span class="eyebrow">
+                    YOUR FINANCIAL OVERVIEW
+                </span>
+
+                <h2>
+                    Welcome,
+                    <span id="user-name">User</span>
+                </h2>
+
+                <p id="trial-info" class="muted"></p>
+
+            </div>
+
+
+            <button
+                id="logout-button"
+                class="secondary-button"
+                type="button"
+            >
+                Sign Out
+            </button>
+
+        </div>
+
+
+        <!-- =====================================
+             4. NOTIFICATION CENTER
+        ====================================== -->
+
+        <section
+            id="notification-section"
+            class="notification-section"
+        >
+
+            <div class="notification-toolbar">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR ALERTS
+                    </span>
+
+                    <h3>Notifications</h3>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    id="notifications-toggle"
+                    class="secondary-button"
+                    aria-expanded="false"
+                    aria-controls="notifications-panel"
+                >
+
+                    🔔 Notifications
+
+                    <span
+                        id="notification-count"
+                        class="notification-count"
+                        hidden
+                    >
+                        0
+                    </span>
+
+                </button>
+
+            </div>
+
+
+            <div
+                id="notifications-panel"
+                class="panel notification-panel"
+                hidden
+            >
+
+                <div class="notification-panel-heading">
+
+                    <h3>Your Notifications</h3>
+
+                    <button
+                        type="button"
+                        id="notifications-close"
+                        class="text-button"
+                    >
+                        Close
+                    </button>
+
+                </div>
+
+
+                <ul
+                    id="notifications-list"
+                    class="notification-list"
+                >
+
+                    <li class="empty-message">
+                        No notifications yet.
+                    </li>
+
+                </ul>
+
+
+                <p
+                    id="notifications-message"
+                    class="message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
             </div>
 
         </section>
 
-        <!-- Add or Edit Transaction -->
-        <section class="form-section">
 
-            <h2 id="form-title">Add New Transaction</h2>
+        <!-- =====================================
+             5. SUBSCRIPTION REMINDER
+        ====================================== -->
+
+        <section
+            id="subscription-notice"
+            class="panel subscription-notice"
+            aria-live="polite"
+            hidden
+        >
+
+            <span class="eyebrow">
+                SUBSCRIPTION NOTICE
+            </span>
+
+            <h2 id="subscription-notice-title">
+                Subscription Reminder
+            </h2>
+
+            <p id="subscription-notice-message"></p>
+
+            <p id="subscription-days-left"></p>
+
+        </section>
+
+
+        <!-- =====================================
+             6. RWF SUMMARY
+        ====================================== -->
+
+        <section class="summary">
+
+            <div class="card balance-card">
+
+                <h3>RWF Balance</h3>
+
+                <p id="rwf-balance">
+                    0 RWF
+                </p>
+
+            </div>
+
+
+            <div class="card income-card">
+
+                <h3>RWF Income</h3>
+
+                <p id="rwf-income">
+                    0 RWF
+                </p>
+
+            </div>
+
+
+            <div class="card expense-card">
+
+                <h3>RWF Expenses</h3>
+
+                <p id="rwf-expenses">
+                    0 RWF
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             7. USD SUMMARY
+        ====================================== -->
+
+        <section class="summary">
+
+            <div class="card balance-card">
+
+                <h3>USD Balance</h3>
+
+                <p id="usd-balance">
+                    $0.00
+                </p>
+
+            </div>
+
+
+            <div class="card income-card">
+
+                <h3>USD Income</h3>
+
+                <p id="usd-income">
+                    $0.00
+                </p>
+
+            </div>
+
+
+            <div class="card expense-card">
+
+                <h3>USD Expenses</h3>
+
+                <p id="usd-expenses">
+                    $0.00
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             8. TRANSACTION FORM
+        ====================================== -->
+
+        <section class="panel form-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        RECORD YOUR MONEY
+                    </span>
+
+                    <h2 id="form-title">
+                        Add New Transaction
+                    </h2>
+
+                </div>
+
+            </div>
+
 
             <form id="transaction-form">
 
-                <div class="form-group">
-                    <label for="description">Description</label>
+                <div class="form-grid">
 
-                    <input
-                        type="text"
-                        id="description"
-                        placeholder="e.g. Salary, Food, Transport"
-                        maxlength="80"
-                        required
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <input
+                            type="text"
+                            id="description"
+                            maxlength="80"
+                            placeholder="e.g. Salary, Food, Transport"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- AMOUNT -->
+
+                    <div class="form-group">
+
+                        <label for="amount">
+                            Amount
+                        </label>
+
+                        <input
+                            type="number"
+                            id="amount"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- CURRENCY -->
+
+                    <div class="form-group">
+
+                        <label for="currency">
+                            Currency
+                        </label>
+
+                        <select id="currency" required>
+
+                            <option value="RWF">
+                                RWF - Rwandan Franc
+                            </option>
+
+                            <option value="USD">
+                                USD - US Dollar
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- CATEGORY -->
+
+                    <div class="form-group">
+
+                        <label for="category">
+                            Category
+                        </label>
+
+                        <select id="category" required>
+
+                            <option value="Salary">
+                                Salary
+                            </option>
+
+                            <option value="Business">
+                                Business
+                            </option>
+
+                            <option value="Food">
+                                Food
+                            </option>
+
+                            <option value="Transport">
+                                Transport
+                            </option>
+
+                            <option value="Housing">
+                                Housing
+                            </option>
+
+                            <option value="Education">
+                                Education
+                            </option>
+
+                            <option value="Health">
+                                Health
+                            </option>
+
+                            <option value="Shopping">
+                                Shopping
+                            </option>
+
+                            <option value="Entertainment">
+                                Entertainment
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TRANSACTION DATE -->
+
+                    <div class="form-group">
+
+                        <label for="date">
+                            Transaction Date
+                        </label>
+
+                        <input
+                            type="date"
+                            id="date"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- TRANSACTION TYPE -->
+
+                    <div class="form-group">
+
+                        <label for="type">
+                            Transaction Type
+                        </label>
+
+                        <select id="type" required>
+
+                            <option value="income">
+                                Income
+                            </option>
+
+                            <option value="expense">
+                                Expense
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="form-actions">
+
+                    <button
+                        type="submit"
+                        id="submit-button"
+                        class="primary-button"
                     >
-                </div>
+                        Add Transaction
+                    </button>
 
-                <div class="form-group">
-                    <label for="amount">Amount (RWF)</label>
 
-                    <input
-                        type="number"
-                        id="amount"
-                        placeholder="Enter amount"
-                        min="1"
-                        step="1"
-                        required
+                    <button
+                        type="button"
+                        id="cancel-edit"
+                        class="secondary-button"
+                        hidden
                     >
+                        Cancel Edit
+                    </button>
+
                 </div>
-
-                <div class="form-group">
-                    <label for="date">Transaction Date</label>
-
-                    <input
-                        type="date"
-                        id="date"
-                        required
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="type">Transaction Type</label>
-
-                    <select id="type" required>
-                        <option value="income">Income</option>
-                        <option value="expense">Expense</option>
-                    </select>
-                </div>
-
-                <button type="submit" id="submit-button">
-                    Add Transaction
-                </button>
-
-                <button
-                    type="button"
-                    id="cancel-edit"
-                    class="cancel-button"
-                    hidden
-                >
-                    Cancel Edit
-                </button>
 
             </form>
 
         </section>
 
-        <!-- Transaction History -->
-        <section class="history-section">
 
-            <h2>Transaction History</h2>
+        <!-- =====================================
+             9. TRANSACTION HISTORY
+        ====================================== -->
 
-            <!-- Search -->
+        <section class="panel history-section">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR RECORDS
+                    </span>
+
+                    <h2>Transaction History</h2>
+
+                </div>
+
+            </div>
+
+
             <div class="search-group">
-                <label for="search">Search Transactions</label>
 
                 <input
                     type="search"
                     id="search"
-                    placeholder="Search by description..."
+                    placeholder="Search your transactions..."
+                    aria-label="Search transactions"
                 >
+
             </div>
 
+
             <ul id="transaction-list">
+
                 <li class="empty-message">
-                    No transactions yet. Add your first transaction!
+                    Loading transactions...
                 </li>
+
             </ul>
 
         </section>
 
-    </main>
+    </section>
 
-    <script src="script.js"></script>
+
+    <!-- =====================================
+         10. SUBSCRIPTION AND PAYMENTS
+    ====================================== -->
+
+    <section
+        id="subscription-payment-section"
+        class="panel subscription-payment-section"
+        hidden
+    >
+
+        <div id="subscription-payment"></div>
+
+    </section>
+
+
+    <!-- =====================================
+         11. SUPER ADMIN DASHBOARD
+    ====================================== -->
+
+    <section
+        id="admin-section"
+        class="panel admin-section"
+        hidden
+    >
+
+        <div class="section-heading">
+
+            <div>
+
+                <span class="eyebrow">
+                    SUPER ADMIN
+                </span>
+
+                <h2>User Management</h2>
+
+                <p class="muted">
+                    Manage account approvals and access.
+                </p>
+
+            </div>
+
+
+            <button
+                id="refresh-users"
+                class="secondary-button"
+                type="button"
+            >
+                Refresh
+            </button>
+
+        </div>
+
+
+        <div
+            id="admin-message"
+            class="message"
+            role="status"
+            aria-live="polite"
+        ></div>
+
+
+        <!-- USERS TABLE -->
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Name</th>
+
+                        <th>Email</th>
+
+                        <th>Status</th>
+
+                        <th>Trial Ends</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody id="users-list">
+
+                    <tr>
+
+                        <td colspan="5">
+                            Loading users...
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- =====================================
+     12. OWNER BRANDING FOOTER
+====================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <h3>Expense Tracker</h3>
+
+        <p>
+            Manage your money wisely.
+        </p>
+
+        <p>
+            <strong>
+                Created &amp; Owned by Frank Mugiraneza
+            </strong>
+        </p>
+
+        <p>
+            &copy; 2026. All rights reserved.
+        </p>
+
+    </div>
+
+</footer>
+
 
 </body>
 </html>
