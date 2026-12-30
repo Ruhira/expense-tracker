@@ -1,27 +1,73 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
 
     <meta
         name="description"
         content="Expense Tracker helps you manage your income, expenses and personal finances wisely."
     >
 
-    <meta name="theme-color" content="#f4f7fb">
+    <!-- PWA SETTINGS -->
+    <meta name="theme-color" content="#2563eb">
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Expense Tracker"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="default"
+    >
+
+    <meta
+        name="application-name"
+        content="Expense Tracker"
+    >
 
     <title>Expense Tracker | Manage Your Money</title>
 
-    <link rel="stylesheet" href="style.css">
+    <!-- PWA MANIFEST -->
+    <link
+        rel="manifest"
+        href="./manifest.json"
+    >
 
+    <!-- APPLICATION STYLES -->
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <!-- SUPABASE -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- MAIN APPLICATION SCRIPT -->
     <script src="script.js" defer></script>
+
 </head>
 
 <body>
 
 <header class="header">
+
     <div class="container header-content">
 
         <div>
@@ -32,8 +78,8 @@
         <span class="brand-tag">SMART FINANCE</span>
 
     </div>
-</header>
 
+</header>
 
 <main class="container">
 
@@ -55,7 +101,6 @@
 
         </div>
 
-
         <!-- LOGIN FORM -->
 
         <form id="login-form">
@@ -76,7 +121,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="login-password">
@@ -94,7 +138,6 @@
 
             </div>
 
-
             <button
                 type="submit"
                 class="primary-button full-button"
@@ -103,7 +146,6 @@
             </button>
 
         </form>
-
 
         <!-- SIGNUP FORM -->
 
@@ -126,7 +168,6 @@
 
             </div>
 
-
             <div class="form-group">
 
                 <label for="signup-email">
@@ -142,7 +183,6 @@
                 >
 
             </div>
-
 
             <div class="form-group">
 
@@ -161,7 +201,6 @@
 
             </div>
 
-
             <button
                 type="submit"
                 class="primary-button full-button"
@@ -170,7 +209,6 @@
             </button>
 
         </form>
-
 
         <p class="auth-switch" id="auth-switch">
 
@@ -186,7 +224,6 @@
 
         </p>
 
-
         <p
             id="auth-message"
             class="message"
@@ -195,7 +232,6 @@
         ></p>
 
     </section>
-
 
     <!-- =====================================
          2. ACCOUNT STATUS
@@ -225,13 +261,11 @@
 
     </section>
 
-
     <!-- =====================================
          3. MAIN DASHBOARD
     ====================================== -->
 
     <section id="dashboard-section" hidden>
-
 
         <!-- WELCOME SECTION -->
 
@@ -252,7 +286,6 @@
 
             </div>
 
-
             <button
                 id="logout-button"
                 class="secondary-button"
@@ -262,7 +295,6 @@
             </button>
 
         </div>
-
 
         <!-- =====================================
              4. NOTIFICATION CENTER
@@ -284,7 +316,6 @@
                     <h3>Notifications</h3>
 
                 </div>
-
 
                 <button
                     type="button"
@@ -308,7 +339,6 @@
 
             </div>
 
-
             <div
                 id="notifications-panel"
                 class="panel notification-panel"
@@ -329,7 +359,6 @@
 
                 </div>
 
-
                 <ul
                     id="notifications-list"
                     class="notification-list"
@@ -341,7 +370,6 @@
 
                 </ul>
 
-
                 <p
                     id="notifications-message"
                     class="message"
@@ -352,7 +380,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              5. SUBSCRIPTION REMINDER
@@ -379,7 +406,6 @@
 
         </section>
 
-
         <!-- =====================================
              6. RWF SUMMARY
         ====================================== -->
@@ -396,7 +422,6 @@
 
             </div>
 
-
             <div class="card income-card">
 
                 <h3>RWF Income</h3>
@@ -406,7 +431,6 @@
                 </p>
 
             </div>
-
 
             <div class="card expense-card">
 
@@ -419,7 +443,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              7. USD SUMMARY
@@ -437,7 +460,6 @@
 
             </div>
 
-
             <div class="card income-card">
 
                 <h3>USD Income</h3>
@@ -447,7 +469,6 @@
                 </p>
 
             </div>
-
 
             <div class="card expense-card">
 
@@ -460,7 +481,6 @@
             </div>
 
         </section>
-
 
         <!-- =====================================
              8. TRANSACTION FORM
@@ -484,11 +504,9 @@
 
             </div>
 
-
             <form id="transaction-form">
 
                 <div class="form-grid">
-
 
                     <!-- DESCRIPTION -->
 
@@ -508,7 +526,6 @@
 
                     </div>
 
-
                     <!-- AMOUNT -->
 
                     <div class="form-group">
@@ -527,7 +544,6 @@
                         >
 
                     </div>
-
 
                     <!-- CURRENCY -->
 
@@ -550,7 +566,6 @@
                         </select>
 
                     </div>
-
 
                     <!-- CATEGORY -->
 
@@ -606,7 +621,6 @@
 
                     </div>
 
-
                     <!-- TRANSACTION DATE -->
 
                     <div class="form-group">
@@ -622,7 +636,6 @@
                         >
 
                     </div>
-
 
                     <!-- TRANSACTION TYPE -->
 
@@ -648,7 +661,6 @@
 
                 </div>
 
-
                 <!-- FORM ACTIONS -->
 
                 <div class="form-actions">
@@ -660,7 +672,6 @@
                     >
                         Add Transaction
                     </button>
-
 
                     <button
                         type="button"
@@ -676,7 +687,6 @@
             </form>
 
         </section>
-
 
         <!-- =====================================
              9. TRANSACTION HISTORY
@@ -698,7 +708,6 @@
 
             </div>
 
-
             <div class="search-group">
 
                 <input
@@ -709,7 +718,6 @@
                 >
 
             </div>
-
 
             <ul id="transaction-list">
 
@@ -722,7 +730,6 @@
         </section>
 
     </section>
-
 
     <!-- =====================================
          10. SUBSCRIPTION AND PAYMENTS
@@ -737,7 +744,6 @@
         <div id="subscription-payment"></div>
 
     </section>
-
 
     <!-- =====================================
          11. SUPER ADMIN DASHBOARD
@@ -765,7 +771,6 @@
 
             </div>
 
-
             <button
                 id="refresh-users"
                 class="secondary-button"
@@ -776,14 +781,12 @@
 
         </div>
 
-
         <div
             id="admin-message"
             class="message"
             role="status"
             aria-live="polite"
         ></div>
-
 
         <!-- USERS TABLE -->
 
@@ -809,7 +812,6 @@
 
                 </thead>
 
-
                 <tbody id="users-list">
 
                     <tr>
@@ -829,7 +831,6 @@
     </section>
 
 </main>
-
 
 <!-- =====================================
      12. OWNER BRANDING FOOTER
@@ -859,6 +860,52 @@
 
 </footer>
 
+<!-- =====================================
+     13. PROGRESSIVE WEB APP
+     SERVICE WORKER REGISTRATION
+====================================== -->
+
+<script>
+(function () {
+
+    if (!("serviceWorker" in navigator)) {
+        console.log("Service Workers are not supported by this browser.");
+        return;
+    }
+
+    window.addEventListener("load", async function () {
+
+        try {
+
+            const registration =
+                await navigator.serviceWorker.register(
+                    "./service-worker.js",
+                    {
+                        scope: "./"
+                    }
+                );
+
+            console.log(
+                "Expense Tracker PWA registered successfully.",
+                registration.scope
+            );
+
+            // Check for application updates.
+            await registration.update();
+
+        } catch (error) {
+
+            console.error(
+                "Expense Tracker PWA registration failed:",
+                error
+            );
+
+        }
+
+    });
+
+})();
+</script>
 
 </body>
 </html>
