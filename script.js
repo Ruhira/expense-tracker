@@ -1343,25 +1343,14 @@ async function renderSubscriptionPayment() {
             const { error } = await supabaseClient
                 .from("subscription_requests")
                 .insert({
-                console.log("Payment user ID:", userId);
-console.log("Authenticated user ID:", currentUser?.id);
+                    user_id: userId,
+                    plan,
+                    amount_rwf: selectedPlan.amount,
+                    payment_method: "MTN MoMo",
+                    payment_reference: reference
+                });
 
-const { error } = await supabaseClient
-    .from("subscription_requests")
-    .insert({
-        user_id: userId,
-        plan,
-        amount_rwf: selectedPlan.amount,
-        payment_method: "MTN MoMo",
-        payment_reference: reference
-    });
-
-if (error) {
-    console.error("Payment submission error:", error);
-    throw error;
-}
-
-console.log("Payment request submitted successfully.");
+            if (error) throw error;
 
             showMessage(
                 message,
